@@ -1,0 +1,44 @@
+{
+  "name": "tour-of-egypt-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tour of Egypt interactive TSP cartographic workbench (C-AI 311 Project 07 - Team 13)",
+  "author": "Nader Fayed <24-101422@students.eui.edu.eg> (Team 13, EUI)",
+  "contributors": [
+    "Jannah Refay (24-200139)",
+    "Mariam Hussien (24-101023)",
+    "Seif Ahmed Ahmed (23-101052)",
+    "Abdullah Yasser (24-101426)",
+    "Abdullah Mohammed Mohammed (24-101386)"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-leaflet": "^5.0.0",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/leaflet": "^1.9.16",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,28 @@
+id,governorate,capital,region,latitude,longitude
+cairo,Cairo,Cairo,Greater Cairo,30.0444,31.2357
+giza,Giza,Giza,Greater Cairo,30.0131,31.2089
+qalyubia,Qalyubia,Banha,Greater Cairo,30.4660,31.1848
+alexandria,Alexandria,Alexandria,Coast & Delta,31.2001,29.9187
+beheira,Beheira,Damanhur,Coast & Delta,31.0409,30.4700
+kafr_el_sheikh,Kafr El Sheikh,Kafr El Sheikh,Coast & Delta,31.1107,30.9388
+gharbia,Gharbia,Tanta,Coast & Delta,30.7865,31.0004
+monufia,Monufia,Shibin El Kom,Coast & Delta,30.5503,31.0106
+dakahlia,Dakahlia,Mansoura,Coast & Delta,31.0409,31.3785
+damietta,Damietta,Damietta,Coast & Delta,31.4175,31.8144
+sharqia,Sharqia,Zagazig,Coast & Delta,30.5877,31.5020
+port_said,Port Said,Port Said,Canal,31.2653,32.3019
+ismailia,Ismailia,Ismailia,Canal,30.5965,32.2715
+suez,Suez,Suez,Canal,29.9668,32.5498
+north_sinai,North Sinai,Arish,Frontier & Sinai,31.1321,33.8033
+south_sinai,South Sinai,El Tor,Frontier & Sinai,28.2417,33.6222
+matrouh,Matrouh,Marsa Matrouh,Frontier & Sinai,31.3543,27.2373
+new_valley,New Valley,Kharga,Frontier & Sinai,25.4390,30.5586
+red_sea,Red Sea,Hurghada,Frontier & Sinai,27.2579,33.8116
+faiyum,Faiyum,Faiyum,Upper Egypt,29.3084,30.8428
+beni_suef,Beni Suef,Beni Suef,Upper Egypt,29.0661,31.0994
+minya,Minya,Minya,Upper Egypt,28.1099,30.7503
+assiut,Assiut,Assiut,Upper Egypt,27.1810,31.1837
+sohag,Sohag,Sohag,Upper Egypt,26.5591,31.6957
+qena,Qena,Qena,Upper Egypt,26.1551,32.7160
+luxor,Luxor,Luxor,Upper Egypt,25.6872,32.6396
+aswan,Aswan,Aswan,Upper Egypt,24.0889,32.8998

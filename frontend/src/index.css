@@ -1,0 +1,302 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Nile Cartographic Command Center — Dark Theme */
+  --bg-canvas: #070b14;
+  --bg-surface: #0b1120;
+  --bg-elevated: #131c31;
+  --bg-hover: #1b2742;
+
+  --border-subtle: #1e293b;
+  --border-focus: #f59e0b;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #8b9cb5;
+
+  /* Semantic & Algorithm Accents (zero purple/violet) */
+  --accent-gold: #f59e0b;
+  --accent-gold-hover: #d97706;
+  --accent-gold-text: #f59e0b;
+  --accent-gold-soft: rgba(245, 158, 11, 0.14);
+  --accent-teal: #2dd4bf;
+  --accent-teal-soft: rgba(45, 212, 191, 0.14);
+
+  --algo-ga: #f59e0b;
+  --algo-sa: #f97316;
+  --algo-hc: #38bdf8;
+  --algo-beam: #84cc16;
+  --algo-nn: #2dd4bf;
+
+  --status-optimal: #10b981;
+  --status-optimal-soft: rgba(16, 185, 129, 0.14);
+  --status-error: #ef4444;
+  --status-error-soft: rgba(239, 68, 68, 0.14);
+
+  --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  --shadow-floating: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+  --scrollbar-track: #0b1120;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #334155;
+
+  /* Figma design-token aliases */
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border-default: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-soft: var(--accent-gold-soft);
+  --color-accent-teal: var(--accent-teal);
+  --color-accent-teal-soft: var(--accent-teal-soft);
+  --color-algo-sa: var(--algo-sa);
+  --color-algo-hc: var(--algo-hc);
+  --color-status-optimal: var(--status-optimal);
+  --color-status-danger: var(--status-error);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Sandstone Atlas — Light Theme */
+  --bg-canvas: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1ede6;
+  --bg-hover: #e7e1d6;
+
+  --border-subtle: #e2d9c8;
+  --border-focus: #d97706;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #4e5d73;
+
+  --accent-gold: #d97706;
+  --accent-gold-hover: #b45309;
+  --accent-gold-text: #b45309;
+  --accent-gold-soft: rgba(217, 119, 6, 0.12);
+  --accent-teal: #0f766e;
+  --accent-teal-soft: rgba(15, 118, 110, 0.12);
+
+  --algo-ga: #d97706;
+  --algo-sa: #ea580c;
+  --algo-hc: #0284c7;
+  --algo-beam: #4d7c0f;
+  --algo-nn: #0f766e;
+
+  --status-optimal: #047857;
+  --status-optimal-soft: rgba(4, 120, 87, 0.12);
+  --status-error: #b91c1c;
+  --status-error-soft: rgba(185, 28, 28, 0.12);
+
+  --shadow-card: 0 8px 24px -6px rgba(120, 95, 60, 0.14);
+  --shadow-floating: 0 12px 28px -8px rgba(120, 95, 60, 0.22);
+  --scrollbar-track: #faf8f5;
+  --scrollbar-thumb: #d6cbb8;
+  --scrollbar-thumb-hover: #bcae97;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--accent-gold);
+  color: #070b14;
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Custom thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.elevated-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Leaflet map surface integration */
+.leaflet-container {
+  background-color: var(--bg-canvas);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.egypt-dark-base-tiles {
+  filter: brightness(1.42) contrast(1.28) saturate(1.15);
+}
+
+.egypt-dark-ref-tiles {
+  filter: brightness(1.5) contrast(1.25);
+}
+
+.egypt-div-icon {
+  background: transparent;
+  border: 0;
+}
+
+.egypt-stop-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.egypt-stop-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  border: 2px solid #070b14;
+  background-color: #2dd4bf;
+  color: #070b14;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.egypt-stop-pin.is-home {
+  min-width: 26px;
+  height: 26px;
+  border-color: #ffffff;
+  background-color: #f59e0b;
+  color: #070b14;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35), 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.egypt-city-label {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(7, 11, 20, 0.88);
+  color: #f8fafc;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.egypt-city-label.is-home {
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #fbbf24;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(11, 17, 32, 0.82) !important;
+  color: #cbd5e1 !important;
+  font-size: 10px !important;
+}
+
+[data-theme="light"] .leaflet-control-attribution {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: #334155 !important;
+}
+
+.leaflet-control-attribution a {
+  color: inherit !important;
+}
+
+.leaflet-tooltip.egypt-city-tooltip {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--shadow-floating);
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.leaflet-tooltip.egypt-city-tooltip::before {
+  border-top-color: var(--border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
