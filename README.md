@@ -7,6 +7,12 @@ Interactive Traveling Salesperson Problem (TSP) route planner & AI benchmark acr
 
 ---
 
+## Project Showcase Video (18-Minute Walkthrough & Live Demo)
+
+- **Release Page:** https://github.com/nader-fayed/tour-of-egypt-cai311-team13/releases/tag/v1.0-showcase
+- **Download 1080p MP4 (140 MB):** [Tour_of_Egypt_Showcase.mp4](https://github.com/nader-fayed/tour-of-egypt-cai311-team13/releases/download/v1.0-showcase/Tour_of_Egypt_Showcase.mp4)
+- **English Subtitles (.srt):** [Tour_of_Egypt_Showcase.srt](https://github.com/nader-fayed/tour-of-egypt-cai311-team13/releases/download/v1.0-showcase/Tour_of_Egypt_Showcase.srt)
+
 ## What Already Works Out of the Box
 - **Track 2 (`Nader Fayed`)** is complete: `backend/app/solvers/hill_climbing.py`, `backend/app/solvers/base.py`, and the **entire React 19 / Leaflet Web Interface (`frontend/`)**.
 - Double-click **`run-project.bat`** on Windows (or start `uvicorn` + `vite` manually), open `http://127.0.0.1:5173`, and click **Generate Tours & Solve Best** — **2-Opt Hill Climbing** immediately solves all 27 governorates (`3,001.7 km`).
